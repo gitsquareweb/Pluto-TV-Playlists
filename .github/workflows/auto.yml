@@ -2,7 +2,7 @@ name: Auto Pluto Update
 
 on:
   schedule:
-    - cron: 0 */9 * * *
+    - cron: '17 */9 * * *'
   workflow_dispatch:
 
 jobs:
