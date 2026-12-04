@@ -1,0 +1,19 @@
+name: Clean Old Workflow Runs
+on:
+  schedule:
+    - cron: '24 1 5 * *' # Runs monthly
+  workflow_dispatch: # Allows manual trigger
+
+jobs:
+  delete-runs:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Delete workflow runs
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          retain_days: 30
+          keep_minimum_runs: 5
